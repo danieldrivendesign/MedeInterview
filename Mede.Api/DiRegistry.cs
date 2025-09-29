@@ -2,16 +2,10 @@
 
 namespace Mede.Api;
 
-public class DiRegistry : ServiceRegistry
+public static class DiRegistry
 {
-	public DiRegistry()
+	public static IServiceCollection AddDiRegistry(this IServiceCollection services)
 	{
-		this.AddHttpClient();
-		RegisterCommonDependencies();
-	}
-
-	private void RegisterCommonDependencies()
-	{
-
+		return services;
 	}
 }

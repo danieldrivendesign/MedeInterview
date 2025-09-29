@@ -1,6 +1,3 @@
-using Lamar;
-using Lamar.Microsoft.DependencyInjection;
-using Mede.Library;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Converters;
 
@@ -17,9 +14,6 @@ public static class Program
 		app.UsePathBase(BASE_PATH);
 		app.MapControllers();
 
-		var container = app.Services.GetRequiredService<IContainer>();
-		MedeObjectFactory.InjectContainer(container);
-
 		await app.RunAsync();
 		return 0;
 	}
@@ -27,11 +21,9 @@ public static class Program
 	private static WebApplicationBuilder CreateHostBuilder(string[] args)
 	{
 		var builder = WebApplication.CreateBuilder(args);
-		builder.Host.UseLamar(x =>
-		{
-			x.IncludeRegistry<DiRegistry>();
-			x.AddControllers().AddNewtonsoftJson(SetupJsonOptions);
-		});
+
+		builder.Services.AddControllers().AddNewtonsoftJson(SetupJsonOptions);
+		builder.Services.AddDiRegistry();
 
 		builder.Services.AddHttpContextAccessor();
 
