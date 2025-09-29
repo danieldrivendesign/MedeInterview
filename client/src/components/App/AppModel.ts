@@ -5,5 +5,7 @@ export declare type AppState = {
 }
 
 export declare type AppConfiguration = {
+	userId: number;
 	userName: string;
+	lastLoginDate: string;
 }

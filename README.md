@@ -19,3 +19,6 @@ Redux main logic is located in "redux" folder. "store.ts" specify what slices ar
 There are reducers that changes state. Those are inside slice declaration. Also there are reducers that do some additional logic, those are separate functions.
 
 To pull data from Redux, please use "useAppSelector" hook in your components. To call reducers, please call "dispatch" function that comes from "useAppDispatch" hook.
+
+## Blueprint
+You can check Blueprint library here: https://blueprintjs.com/docs/
