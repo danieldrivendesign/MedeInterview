@@ -1,0 +1,31 @@
+@use "@blueprintjs/core/lib/scss/variables" as *;
+
+#App {
+	height: 100vh;
+	display: grid;
+	grid-template-columns: 76px 1fr;
+	grid-template-rows: 1fr auto;
+	grid-column-gap: 0;
+	grid-row-gap: 0;
+	background-color: white;
+	overflow: hidden;
+
+	.page-content {
+		display: grid;
+		overflow: auto;
+		grid-area: 1 / 2 / 2 / 3;
+	}
+
+	.menu {
+		grid-area: 1 / 1 / 3 / 2;
+	}
+
+	.app-footer {
+		grid-area: 2 / 2 / 3 / 3;
+	}
+
+
+	.#{$ns}-button {
+		user-select: none;
+	}
+}

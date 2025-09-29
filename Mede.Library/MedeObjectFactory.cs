@@ -8,7 +8,7 @@ public class MedeObjectFactory
 		() => _injectedContainer ?? new Container(new ServiceRegistry()) { DisposalLock = DisposalLock.Ignore },
 		LazyThreadSafetyMode.ExecutionAndPublication);
 
-	private static IContainer _injectedContainer;
+	private static IContainer? _injectedContainer;
 
 	private static IContainer RootContainer => _containerBuilder.Value;
 

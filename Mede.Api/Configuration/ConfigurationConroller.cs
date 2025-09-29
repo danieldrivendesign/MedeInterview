@@ -6,8 +6,18 @@ namespace Mede.Api.Configuration;
 public class ConfigurationController : ControllerBase
 {
 	[HttpGet("")]
-	public object GetConfiguration()
+	public ActionResult<object> GetConfiguration()
 	{
-		return new { Message = "Configuration endpoint is working." };
+		return Ok(new
+		{
+			UserName = "Test User"
+		});
+	}
+
+	// Example of Post request
+	[HttpPost("something")]
+	public ActionResult<bool> Something([FromBody] object data)
+	{
+		return Ok(data);
 	}
 }

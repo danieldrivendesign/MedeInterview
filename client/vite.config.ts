@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
 		base: env.VITE_PUBLIC_URL,
 		plugins: [react(), viteTsconfigPaths(), svgrPlugin()],
 		server: {
-			port: parseInt(env.VITE_PORT) || 3000,
+			port: parseInt(env.VITE_PORT) || 3005,
 			open: true,
 			proxy: {
 				["^/(?!app).*"]: {
