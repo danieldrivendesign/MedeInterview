@@ -1,7 +1,7 @@
 export default function AppFooter() {
 	return (
 		<div className="app-footer">
-			<div>MedeInterview. 2025.</div>
+			<div>MedeInterview. For Interview purpose only. 2025.</div>
 		</div>
 	)
 }

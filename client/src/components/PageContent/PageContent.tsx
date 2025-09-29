@@ -23,7 +23,8 @@ export default function PageContent() {
 			<ErrorBoundary fallback={<ErrorContent />}>
 				<Suspense fallback={<Loader />}>
 					<Routes>
-						<Route path="home" index element={<HomePage />} />
+						<Route path="/" index element={<HomePage />} />
+						{/* <Route path="help" index element={<HelpPage />} /> */}
 						<Route path="*" element={<PageNotFound />} />
 					</Routes>
 				</Suspense>
@@ -32,7 +33,7 @@ export default function PageContent() {
 	);
 }
 
-const Loader = () => <Spinner className="page-spinner" aria-label="Loading page" intent="primary" size={8} />;
+const Loader = () => <Spinner className="page-spinner" aria-label="Loading page" intent="primary" />;
 
 const ErrorContent = () => (
 	<div className="page-error">

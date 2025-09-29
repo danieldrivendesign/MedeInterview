@@ -15,4 +15,8 @@
 	<ItemGroup>
 		<Script Include="**" Exclude="**\node_modules\**;build\**;coverage\**;storybook-static\**" />
 	</ItemGroup>
+	<ItemGroup>
+	  <Content Include="src\components\Home\HomePage.scss" />
+	  <Content Include="src\components\Menu\Menu.scss" />
+	</ItemGroup>
 </Project>

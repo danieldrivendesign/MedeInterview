@@ -1,0 +1,13 @@
+.menu {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	align-items: center;
+	padding-top: 25px;
+
+	.bp5-button {
+		width: 40px;
+		height: 40px;
+		border-radius: 25%;
+	}
+}

@@ -13,8 +13,7 @@ export async function getAppConfig() {
 }
 
 // Example of Post request
-export async function updateSomething() {
-	let data = { key: 'value' };
+export async function updateSomething(data: unknown) {
 	const response = await fetch('/api/config/something', {
 		method: 'POST',
 		headers: {
