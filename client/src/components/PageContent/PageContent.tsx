@@ -1,10 +1,11 @@
-import { Route, Routes } from "react-router-dom";
-import { useAppSelector } from "@redux/reduxHooks";
-import { lazy, Suspense } from "react";
-import { ErrorBoundary } from "react-error-boundary";
-import { Spinner } from "@blueprintjs/core";
+import { Route, Routes } from 'react-router-dom';
+import { useAppSelector } from '@redux/reduxHooks';
+import { lazy, Suspense } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
+import { Spinner } from '@blueprintjs/core';
 
-const HomePage = lazy(() => import("@components/Home/HomePage"));
+const HomePage = lazy(() => import('@components/Home/HomePage'));
+const UserProfile = lazy(() => import('@components/UserProfile/UserProfile'));
 
 export default function PageContent() {
 	const isReady = useAppSelector(s => s.app.hasAccess);
@@ -12,20 +13,19 @@ export default function PageContent() {
 	if (!isReady) {
 		return (
 			<div className="page-content">
-				<Loader />
+				<Loader/>
 			</div>
 		);
 	}
 
-
 	return (
 		<div className="page-content">
-			<ErrorBoundary fallback={<ErrorContent />}>
-				<Suspense fallback={<Loader />}>
+			<ErrorBoundary fallback={<ErrorContent/>}>
+				<Suspense fallback={<Loader/>}>
 					<Routes>
-						<Route path="/" index element={<HomePage />} />
-						{/* <Route path="help" index element={<HelpPage />} /> */}
-						<Route path="*" element={<PageNotFound />} />
+						<Route path="/" index element={<HomePage/>}/>
+						<Route path="user-profile" index element={<UserProfile/>}/>
+						<Route path="*" element={<PageNotFound/>}/>
 					</Routes>
 				</Suspense>
 			</ErrorBoundary>
@@ -33,7 +33,7 @@ export default function PageContent() {
 	);
 }
 
-const Loader = () => <Spinner className="page-spinner" aria-label="Loading page" intent="primary" />;
+const Loader = () => <Spinner className="page-spinner" aria-label="Loading page" intent="primary"/>;
 
 const ErrorContent = () => (
 	<div className="page-error">

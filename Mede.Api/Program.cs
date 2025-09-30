@@ -1,3 +1,4 @@
+using Mede.Library.User;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Converters;
 
@@ -24,7 +25,7 @@ public static class Program
 
 		builder.Services.AddControllers().AddNewtonsoftJson(SetupJsonOptions);
 		builder.Services.AddDiRegistry();
-
+		builder.Services.AddScoped<IUserRepository, UserRepository>();
 		builder.Services.AddHttpContextAccessor();
 
 		return builder;

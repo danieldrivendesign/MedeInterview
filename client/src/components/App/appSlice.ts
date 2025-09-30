@@ -1,6 +1,7 @@
+import { User } from '@components/UserProfile/UserProfile';
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AppDispatch } from "@redux/store";
-import { getAppConfig, updateSomething } from "./appApi";
+import { getAppConfig, updateSomething, updateUser } from './appApi';
 import type { AppConfiguration, AppState } from "./AppModel";
 
 export const initialStateApp: AppState = {
@@ -38,6 +39,14 @@ export function sendTestRequest(data: unknown) {
 	return async (dispatch: AppDispatch) => {
 		dispatch(setIsTestSending(true));
 		await updateSomething(data);
+		dispatch(setIsTestSending(false));
+	}
+}
+
+export function sendUpdateUserRequest(data: User) {
+	return async (dispatch: AppDispatch) => {
+		dispatch(setIsTestSending(true));
+		await updateUser(data);
 		dispatch(setIsTestSending(false));
 	}
 }
